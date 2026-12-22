@@ -44,6 +44,16 @@ vim.lsp.start({
 })
 ```
 
+## Editor extensions
+
+Ready-to-use integrations live in [`extensions/`](extensions/):
+
+- **IntelliJ IDEA** — LSP4IJ plugin for `.hexpat`, `.pat`, and `.hexinc` with bundled native server binaries.
+- **VS Code** — language client extension with bundled native server binaries and `hexpat.serverPath` / `hexpat.includePaths` settings.
+- **Zed** — language extension that launches `hexpat-lsp` from `PATH` or `HEXPAT_LSP_PATH`.
+- **Neovim** — Lua plugin registering the `hexpat` filetype and `hexpat_lsp` LSP config (Neovim 0.11+).
+- **Eclipse** — LSP4E plugin for `.hexpat`, `.pat`, and `.hexinc` with bundled server binaries. Requires Eclipse IDE with LSP4E installed; `HEXPAT_LSP_PATH` overrides the bundled server.
+
 ## Limitations
 
 - Editor-only interactions such as brace matching, comment toggling, auto-closing pairs, Enter indentation, and Smart Enter are client responsibilities.

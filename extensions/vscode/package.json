@@ -1,0 +1,77 @@
+{
+  "name": "hexpat-lsp",
+  "displayName": "ImHex Pattern Language",
+  "description": "Language support for the ImHex Pattern Language",
+  "publisher": "enaium",
+  "author": "Enaium",
+  "version": "1.0.0",
+  "license": "MIT",
+  "icon": "icons/logo.png",
+  "main": "out/extensions",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Enaium/hexpat-lsp"
+  },
+  "engines": {
+    "vscode": "^1.120.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:hexpat"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "hexpat",
+        "aliases": [
+          "ImHex Pattern",
+          "Hexpat"
+        ],
+        "extensions": [
+          ".hexpat",
+          ".pat",
+          ".hexinc"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/normal.svg",
+          "dark": "./icons/normal.svg"
+        }
+      }
+    ],
+    "configuration": {
+      "title": "ImHex Pattern Language",
+      "properties": {
+        "hexpat.serverPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the hexpat-lsp executable. Leave empty to use the bundled server for the current platform."
+        },
+        "hexpat.includePaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Additional include directories passed to hexpat-lsp."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "tsc -p ./ && vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/vscode": "^1.120.0",
+    "@vscode/vsce": "^3.9.2",
+    "typescript": "^5.8.2"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^10.0.0"
+  }
+}

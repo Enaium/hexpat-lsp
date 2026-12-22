@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+    <extension point="org.eclipse.core.contenttype.contentTypes">
+        <content-type
+                base-type="org.eclipse.core.runtime.text"
+                file-extensions="hexpat,pat,hexinc"
+                id="cn.enaium.hexpat.lsp.eclipse.contentType"
+                name="ImHex Pattern"
+                priority="normal">
+        </content-type>
+    </extension>
+    <extension point="org.eclipse.ui.editors">
+        <editorContentTypeBinding
+                contentTypeId="cn.enaium.hexpat.lsp.eclipse.contentType"
+                editorId="org.eclipse.ui.genericeditor.GenericEditor">
+        </editorContentTypeBinding>
+    </extension>
+    <extension point="org.eclipse.lsp4e.languageServer">
+        <server
+                class="cn.enaium.hexpat.lsp.eclipse.HexpatStreamConnectionProvider"
+                id="cn.enaium.hexpat.lsp.eclipse.server"
+                label="ImHex Pattern Language Server">
+        </server>
+        <contentTypeMapping
+                contentType="cn.enaium.hexpat.lsp.eclipse.contentType"
+                id="cn.enaium.hexpat.lsp.eclipse.server"
+                languageId="hexpat">
+        </contentTypeMapping>
+    </extension>
+</plugin>

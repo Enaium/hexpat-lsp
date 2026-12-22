@@ -1,0 +1,24 @@
+<idea-plugin>
+    <id>cn.enaium.hexpat.lsp.intellij</id>
+    <name>ImHex Pattern Language</name>
+    <vendor email="enaium@outlook.com" url="https://www.enaium.cn">Enaium</vendor>
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.redhat.devtools.lsp4ij</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType name="ImHex Pattern"
+                  implementationClass="cn.enaium.hexpat.lsp.intellij.HexpatFileType"
+                  language="Hexpat"
+                  extensions="hexpat;pat;hexinc"
+                  fieldName="INSTANCE"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="com.redhat.devtools.lsp4ij">
+        <server id="HexpatLSP" name="ImHex Pattern Language Server"
+                factoryClass="cn.enaium.hexpat.lsp.intellij.HexpatLanguageServerFactory">
+        </server>
+        <fileNamePatternMapping patterns="*.hexpat" serverId="HexpatLSP"/>
+        <fileNamePatternMapping patterns="*.pat" serverId="HexpatLSP"/>
+        <fileNamePatternMapping patterns="*.hexinc" serverId="HexpatLSP"/>
+    </extensions>
+</idea-plugin>

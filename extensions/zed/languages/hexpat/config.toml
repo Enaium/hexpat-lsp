@@ -1,0 +1,4 @@
+name = "Hexpat"
+grammar = "hexpat"
+path_suffixes = ["hexpat", "pat", "hexinc"]
+line_comments = ["// "]

@@ -1,0 +1,15 @@
+id = "hexpat-lsp"
+name = "ImHex Pattern Language"
+version = "1.0.0"
+schema_version = 1
+authors = ["Enaium"]
+description = "Language support for the ImHex Pattern Language."
+repository = "https://github.com/Enaium/hexpat-lsp"
+
+[grammars.hexpat]
+repository = "https://github.com/Enaium/tree-sitter-hexpat"
+rev = "6c78fd23a1a52484646f025fa8b8db3da67b7541"
+
+[language_servers.hexpat_lsp]
+name = "hexpat-lsp"
+languages = ["Hexpat"]

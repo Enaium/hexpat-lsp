@@ -39,6 +39,27 @@ The server is a native executable speaking LSP over stdin/stdout (`Content-Lengt
 
 Cross-compilation from macOS arm64 to Linux x64/arm64 and Windows x64 is supported by Kotlin/Native. macOS arm64 is included as a host development target.
 
+## Extensions
+
+Extension projects are included in `settings.gradle.kts`:
+
+- `extensions/intellij` — LSP4IJ plugin for `.hexpat`, `.pat`, and `.hexinc`. `build.gradle.kts` copies root `:dist` binaries into `src/main/resources/server` (ignored by git) during `processResources`; `HexpatLanguageServerFactory` extracts the matching binary to `~/.hexpat-lsp/<version>/` and launches it. Output: `extensions/intellij/build/distributions/intellij-1.0.0.zip`.
+- `extensions/vscode` — TypeScript `vscode-languageclient` extension. `bun install` installs dependencies; `build.gradle.kts` copies root `:dist` binaries into `server` (ignored) and runs `bun run package`. Settings: `hexpat.serverPath`, `hexpat.includePaths`. Output: `extensions/vscode/hexpat-lsp-1.0.0.vsix` (ignored).
+- `extensions/zed` — Rust extension using `zed_extension_api 0.7.0`, built for `wasm32-wasip2`; registers the `hexpat` Tree-sitter grammar (`Enaium/tree-sitter-hexpat` at `6c78fd23a1a52484646f025fa8b8db3da67b7541`) and resolves the server from `HEXPAT_LSP_PATH`, `hexpat-lsp` in `PATH`, or the platform artifact name in `PATH`.
+- `extensions/neovim/hexpat-lsp.lua` — Neovim 0.11+ plugin using `vim.filetype.add`, `vim.lsp.config`, and `vim.lsp.enable`. Launch command defaults to `hexpat-lsp` or `HEXPAT_LSP_PATH`.
+- `extensions/eclipse` — Java 21 LSP4E plug-in registering an `ImHex Pattern` content type for `.hexpat`/`.pat`/`.hexinc`, binding it to the generic editor, and mapping it to the language server. `build.gradle.kts` copies root `:dist` binaries into `src/main/resources/server` (ignored) for `processResources`; `HexpatStreamConnectionProvider` extracts the current-platform binary to `~/.hexpat-lsp/eclipse/<version>/` with content comparison and launches it. `HEXPAT_LSP_PATH` (or `hexpat.lsp.path`) overrides the bundled server. Dependencies (`org.eclipse.lsp4e` 0.19.12.202605060644 and `org.eclipse.equinox.common` 3.20.400.v20260512-1534) are `compileOnly` from Eclipse update-site Ivy repositories because Eclipse supplies them at runtime. Output: `extensions/eclipse/build/libs/eclipse-1.0.0.jar`; deploy by copying to Eclipse `dropins/`.
+
+```bash
+./gradlew :extensions:intellij:buildPlugin   # requires JDK 17
+./gradlew :extensions:vscode:build           # requires bun install in extensions/vscode
+./gradlew :extensions:zed:build              # requires cargo and wasm32-wasip2 target
+./gradlew :extensions:eclipse:build          # compiles Java 21 and bundles native server binaries
+```
+
+All extension builds depend on root `:dist`; copied server binaries and build outputs are git-ignored. Do not commit them.
+
+## Tests
+
 Test coverage lives in `src/commonTest/kotlin/cn/enaium/hexpat/lsp/` (`RegressionTest.kt` and `ServerTest.kt` cover resolver/corpus regressions and LSP protocol behavior). Keep new tests deterministic and in-memory via `TestSupport.kt`.
 
 ## Source layout

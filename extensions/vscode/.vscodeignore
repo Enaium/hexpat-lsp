@@ -1,0 +1,8 @@
+.vscode/**
+src/**
+.gitignore
+build.gradle.kts
+bun.lock
+tsconfig.json
+**/*.map
+*.vsix
