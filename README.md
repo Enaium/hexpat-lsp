@@ -1,6 +1,6 @@
 # ImHex Patterns — Language Server
 
-A Language Server Protocol implementation for the [ImHex Pattern Language](https://docs.werwolv.net/pattern-language/) (`.hexpat`, `.pat`, `.hexinc`), bringing the IntelliJ plugin's language support to any LSP-compatible editor.
+A Language Server Protocol implementation for the [ImHex Pattern Language](https://github.com/WerWolv/ImHex-Patterns) (`.hexpat`, `.pat`, `.hexinc`), bringing the IntelliJ plugin's language support to any LSP-compatible editor.
 
 ## Features
 
@@ -49,7 +49,7 @@ vim.lsp.start({
 Ready-to-use integrations live in [`extensions/`](extensions/):
 
 - **IntelliJ IDEA** — LSP4IJ plugin for `.hexpat`, `.pat`, and `.hexinc` with bundled native server binaries.
-- **VS Code** — language client extension with bundled native server binaries and `hexpat.serverPath` / `hexpat.includePaths` settings.
+- **VS Code** — available on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=enaium.hexpat-lsp) and [Open VSX](https://open-vsx.org/extension/enaium/hexpat-lsp). Language client extension with bundled native server binaries and `hexpat.serverPath` / `hexpat.includePaths` settings.
 - **Zed** — language extension that launches `hexpat-lsp` from `PATH` or `HEXPAT_LSP_PATH`.
 - **Neovim** — Lua plugin registering the `hexpat` filetype and `hexpat_lsp` LSP config (Neovim 0.11+).
 - **Eclipse** — LSP4E plugin for `.hexpat`, `.pat`, and `.hexinc` with bundled server binaries. Requires Eclipse IDE with LSP4E installed; `HEXPAT_LSP_PATH` overrides the bundled server.
